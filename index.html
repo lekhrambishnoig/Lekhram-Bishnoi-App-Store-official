@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lekhram Bishnoi Developer Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;--gold:#D4AF37;--gold-light:#F5DC8A;--gold-deep:#9C7A1E;--text:#D9CFB4;--muted:#9A8E70;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--black);color:var(--text);font-family:"Manrope",system-ui,sans-serif;line-height:1.75}
+.gold-text{
+  background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 55%,var(--gold-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* Hero */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:3rem 1.5rem;
+  background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(212,175,55,.11),transparent 70%);
+}
+.mono{
+  width:68px;height:68px;margin-bottom:2rem;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--gold);color:var(--gold);font:700 1.3rem "Cinzel",Georgia,serif;letter-spacing:.06em;
+}
+h1{font:700 clamp(1.8rem,6vw,3.2rem)/1.2 "Cinzel",Georgia,serif;letter-spacing:.04em;max-width:16ch}
+.ornament{display:flex;align-items:center;gap:.8rem;margin:2.2rem auto;width:min(15rem,70%)}
+.ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.ornament i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn{
+  font:600 1rem "Manrope",system-ui,sans-serif;letter-spacing:.04em;min-width:10rem;
+  padding:1rem 1.6rem;cursor:pointer;border-radius:2px;border:1.5px solid var(--gold);
+  transition:background .25s,box-shadow .25s;
+}
+.btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#110D04}
+.btn-gold:hover{box-shadow:0 0 24px rgba(212,175,55,.45)}
+.btn-line{background:transparent;color:var(--gold)}
+.btn-line:hover{background:rgba(212,175,55,.1)}
+.btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+
+/* About */
+.about{max-width:46rem;margin:0 auto;padding:5rem 1.5rem 6rem}
+h2{font:700 clamp(1.6rem,4.5vw,2.3rem)/1.25 "Cinzel",Georgia,serif;letter-spacing:.03em;text-align:center}
+h3{font:600 1.2rem "Cinzel",Georgia,serif;color:var(--gold);letter-spacing:.03em;margin:3rem 0 .9rem}
+.about p{margin-bottom:1.1rem}
+.about ul{list-style:none;margin:.5rem 0 1rem}
+.about li{position:relative;padding-left:1.6rem;margin-bottom:.9rem}
+.about li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.about li strong{color:var(--gold-light);font-weight:600}
+.sign{margin-top:3rem;text-align:center;color:var(--muted);font-size:.9rem}
+.sign b{display:block;font:700 1.15rem "Cinzel",Georgia,serif;color:var(--gold);margin-bottom:.2rem}
+
+/* Modals */
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.86);backdrop-filter:blur(6px);display:none;padding:1.25rem;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{width:100%;max-width:25rem;margin:auto;background:#0A0906;padding:2.6rem 2rem 2rem;border-radius:8px;box-shadow:0 0 0 1px rgba(212,175,55,.16),0 40px 90px rgba(0,0,0,.9);position:relative}
+.modal h2{font-size:1.45rem;margin-bottom:1.8rem}
+.x{position:absolute;top:.9rem;right:1rem;background:none;border:0;color:var(--muted);font-size:1.6rem;cursor:pointer;line-height:1}
+.x:hover{color:var(--gold)}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-bottom:.45rem}
+.field input,.field textarea{width:100%;background:#000;color:var(--gold-light);font:500 .98rem "Manrope",sans-serif;padding:.85rem 1rem;border:1px solid rgba(212,175,55,.22);border-radius:5px;transition:border-color .2s}
+.field textarea{resize:vertical;min-height:6.5rem}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field input[type=file]{padding:.7rem;font-size:.85rem;color:var(--muted)}
+.msg{min-height:1.3rem;font-size:.85rem;margin:.2rem 0 .8rem;text-align:center}
+.msg.err{color:#FF8A7A}.msg.ok{color:#8FD99A}
+.w100{width:100%}
+.alt{text-align:center;margin-top:1.2rem;font-size:.86rem;color:var(--muted)}
+.alt button{background:none;border:0;color:var(--gold);font:600 .86rem "Manrope",sans-serif;cursor:pointer}
+/* Console pages */
+.page{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;display:none;padding-top:env(safe-area-inset-top,0px)}
+.page.open{display:block}
+.top{position:sticky;top:0;z-index:2;background:rgba(0,0,0,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(212,175,55,.14)}
+.top .in{max-width:52rem;margin:0 auto;padding:.85rem 1.25rem;display:flex;align-items:center;gap:.8rem}
+.mk{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:700 .78rem "Cinzel",serif}
+.top .t{font:700 .95rem "Cinzel",serif;color:var(--gold);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .btn{min-width:0;padding:.5rem 1rem;font-size:.85rem}
+.top .x{position:static}
+.wrap2{max-width:52rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.card{background:#0A0906;border:1px solid rgba(212,175,55,.13);border-radius:10px;padding:1.6rem;margin-bottom:1.25rem}
+.card h3{font:600 1.1rem "Cinzel",serif;color:var(--gold);margin-bottom:1.1rem}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.1rem}
+.kv span{display:block;font-size:.74rem;color:var(--muted);letter-spacing:.04em;margin-bottom:.2rem}
+.kv b{color:var(--gold-light);font-weight:600;word-break:break-word}
+.lock{font-style:normal;font-size:.62rem;font-weight:700;background:var(--gold);color:#000;padding:.12rem .4rem;border-radius:2px;margin-left:.45rem;vertical-align:middle}
+.state{text-align:center;padding:2.6rem 1.6rem}
+.state .ic{width:62px;height:62px;margin:0 auto 1.2rem;border-radius:50%;display:grid;place-items:center;font:700 1.5rem "Manrope",sans-serif;border:1.5px solid currentColor}
+.state h3{margin-bottom:.6rem}
+.state p{max-width:28rem;margin:0 auto}
+.count{font:700 1.9rem "Cinzel",serif;color:var(--gold-light);letter-spacing:.08em;margin-top:1.3rem}
+.c-wait{color:#E0B84C}.c-bad{color:#FF8A7A}
+.reason{margin:1.1rem auto 0;max-width:30rem;background:rgba(255,138,122,.08);border-left:3px solid #FF8A7A;padding:.8rem 1rem;text-align:left;font-size:.9rem;color:#F3C9C2;border-radius:0 5px 5px 0}
+.badge{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.03em;padding:.25rem .6rem;border-radius:3px;white-space:nowrap}
+.b-pending,.b-review,.b-payment_review{background:rgba(224,184,76,.14);color:#E0B84C}
+.b-approved{background:rgba(158,193,255,.14);color:#9EC1FF}
+.b-published,.b-active{background:rgba(143,217,154,.14);color:#8FD99A}
+.b-rejected,.b-suspended{background:rgba(255,138,122,.14);color:#FF8A7A}
+.fee{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.1rem}
+.fee h3{margin:0}.fee b{font:700 1.8rem "Cinzel",serif;color:var(--gold-light)}
+.qr{display:grid;place-items:center;min-height:11rem;background:#000;border-radius:8px;margin-bottom:1.2rem;padding:1rem}
+.qr img{width:min(13rem,100%);background:#fff;padding:.5rem;border-radius:4px}
+.qr span{color:var(--muted);font-size:.88rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:1.4rem;border-bottom:1px solid rgba(212,175,55,.2)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);font:600 .95rem "Manrope",sans-serif;padding:.85rem;cursor:pointer}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.item{padding:1.1rem 0;border-top:1px solid rgba(212,175,55,.1)}
+.card h3+.item{border-top:0;padding-top:0}
+.h{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.item b{color:var(--gold-light)}
+.item small{display:block;color:var(--muted);font-size:.8rem;margin-top:.2rem}
+.sub{margin:.9rem 0 0 .4rem;padding-left:.9rem;border-left:2px solid rgba(212,175,55,.2)}
+.empty{color:var(--muted);font-size:.9rem;text-align:center;padding:.8rem 0}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.acts .btn{min-width:0;padding:.55rem .9rem;font-size:.82rem}
+.btn-red{background:transparent;color:#FF8A7A;border-color:#FF8A7A}
+.btn-red:hover{background:rgba(255,138,122,.1)}
+.shot{display:block;max-width:12rem;border-radius:5px;margin:.6rem 0}
+:root{--ln:rgba(212,175,55,.14)}
+.badge{font-size:.74rem}
+.sm{min-width:0!important;padding:.45rem .85rem!important;font-size:.8rem!important}
+.btn:disabled{opacity:.5;cursor:default}
+.foot{margin-top:2.2rem;text-align:center}
+.foot button{background:none;border:0;color:var(--muted);font:600 .8rem Manrope,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.foot button:hover{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;max-width:min(92vw,26rem);background:#14110A;color:var(--gold-light);border:1px solid var(--gold);padding:.8rem 1.1rem;border-radius:8px;font-size:.88rem;box-shadow:0 12px 40px rgba(0,0,0,.7);display:none}
+#toast.on{display:block}
+#rsn{z-index:40}#lbx{z-index:45;cursor:zoom-out;align-items:center;justify-content:center}
+#lbx img{max-width:100%;max-height:92vh;margin:auto;border-radius:6px;background:#fff}
+.hint{color:var(--muted);font-size:.86rem;margin:-.9rem 0 1.1rem}
+/* Admin */
+#adm{background:#060504;padding-top:0}
+.ash{display:grid;grid-template-columns:14.5rem minmax(0,1fr);min-height:100%}
+.side{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;gap:.2rem;padding:1.3rem .8rem;border-right:1px solid var(--ln);background:#0A0805}
+.sb{display:flex;align-items:center;gap:.7rem;padding:.2rem .6rem 1.5rem}
+.sb b{font:700 .95rem Cinzel,serif;color:var(--gold);line-height:1.2}
+.nv{display:flex;align-items:center;gap:.75rem;width:100%;background:none;border:0;color:var(--muted);font:600 .92rem Manrope,sans-serif;padding:.72rem .8rem;border-radius:6px;cursor:pointer;text-align:left}
+.nv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nv:hover{color:var(--gold-light)}.nv.on{background:rgba(212,175,55,.11);color:var(--gold-light)}
+.nv em{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:700;background:var(--gold);color:#000;border-radius:99px;padding:.05rem .48rem}
+.nv:focus-visible,.row:focus-visible,.chip:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.amain{padding:1.6rem clamp(1rem,3vw,2.4rem) 4rem;min-width:0;width:100%;max-width:72rem}
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.ahead h1{font:700 1.6rem Cinzel,serif;color:var(--gold-light);letter-spacing:.02em;max-width:none}
+.ahead p{color:var(--muted);font-size:.9rem;margin-top:.1rem}
+.hr{display:flex;align-items:center;gap:.6rem}
+.hr .x{position:static}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:#0A0906;margin-bottom:1.4rem}
+.cell{padding:1.15rem 1.2rem;border:0;border-left:1px solid var(--ln);background:none;text-align:left;color:var(--text);font-family:inherit;cursor:pointer}
+.cell:first-child{border-left:0}.cell:hover{background:rgba(212,175,55,.05)}
+.cell b{display:block;font:700 2rem Cinzel,serif;color:var(--text);line-height:1.1}
+.cell.hot b{color:var(--gold-light)}
+.cell span{font-size:.82rem;color:var(--muted)}
+.strip.s2 .cell{border-top:1px solid var(--ln)}.strip.s2 .cell:nth-child(-n+4){border-top:0}
+.panel{background:#0A0906;border:1px solid var(--ln);border-radius:10px;margin-bottom:1.2rem;overflow:hidden}
+.panel>h3{margin:0;padding:1rem 1.1rem;font:600 1rem Cinzel,serif;color:var(--gold);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.panel>h3 small{font:500 .8rem Manrope,sans-serif;color:var(--muted)}
+.pad{padding:0 1.1rem 1.1rem}
+.row{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.1rem;border-top:1px solid var(--ln)}
+.row.hov{cursor:pointer}.row.hov:hover{background:rgba(212,175,55,.05)}
+.row .gr{flex:1;min-width:0}.row .gr b{color:var(--gold-light);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small,.gr small{color:var(--muted);font-size:.8rem;display:block}
+.cnt{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,55,.12);color:var(--gold);font:700 .95rem Cinzel,serif}
+.tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
+.tools input[type=search]{flex:1;min-width:12rem;background:#000;color:var(--gold-light);border:1px solid rgba(212,175,55,.22);border-radius:6px;padding:.7rem .9rem;font:500 .92rem Manrope,sans-serif}
+.tools input:focus{outline:none;border-color:var(--gold)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{background:none;border:1px solid var(--ln);color:var(--muted);font:600 .8rem Manrope,sans-serif;padding:.4rem .8rem;border-radius:99px;cursor:pointer}
+.chip.on{background:rgba(212,175,55,.14);color:var(--gold-light);border-color:var(--gold)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.2rem;align-items:start}
+.qrbox{display:grid;place-items:center;min-height:13rem;background:#000;border-radius:8px;padding:1rem;margin-bottom:1rem}
+.qrbox img{width:min(14rem,100%);background:#fff;padding:.5rem;border-radius:4px}
+.qrbox span{color:var(--muted);font-size:.88rem;text-align:center}
+.pi{padding:1rem 1.1rem;border-top:1px solid var(--ln)}
+.pi .shot{max-width:9rem;cursor:zoom-in;border:1px solid var(--ln)}
+.mono2{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gold-light);word-break:break-all}
+.empty2{padding:1.6rem 1.1rem;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--ln)}
+.log div{padding:.6rem 1.1rem;border-top:1px solid var(--ln);font-size:.86rem;display:flex;gap:.9rem;justify-content:space-between}
+.log span{color:var(--muted);white-space:nowrap;font-size:.78rem}
+.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;padding:0 1.1rem 1rem}
+.chk{display:flex;gap:.7rem;align-items:flex-start;padding:0 1.1rem 1rem;font-size:.9rem}
+.chk input{accent-color:var(--gold);width:1.1rem;height:1.1rem;margin-top:.25rem;flex:none}
+.chk small{display:block;color:var(--muted)}
+.drw{position:absolute;inset:0;z-index:5;display:none}.drw.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.pn{position:absolute;top:0;right:0;bottom:0;width:min(33rem,100%);overflow-y:auto;background:#0B0905;border-left:1px solid var(--ln);padding:1.4rem;animation:sl .22s ease-out}
+@keyframes sl{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.pn h2{text-align:left;font-size:1.3rem}
+.pn h4{font:600 .95rem Cinzel,serif;color:var(--gold);margin:1.6rem 0 .7rem}
+.pn .kv{gap:.9rem}
+.tl{border-left:1px solid var(--ln);margin-left:.3rem}
+.tl div{padding:0 0 .8rem 1rem;position:relative;font-size:.86rem}
+.tl div::before{content:"";position:absolute;left:-4px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tl span{display:block;color:var(--muted);font-size:.76rem}
+.pn textarea{width:100%;background:#000;color:var(--gold-light);border:1px solid rgba(212,175,55,.22);border-radius:5px;padding:.7rem;font:500 .9rem Manrope,sans-serif;min-height:5rem;resize:vertical}
+.alog{min-height:100%;display:grid;place-items:center;padding:1.5rem;position:relative}
+.alog .x{position:absolute;top:1rem;right:1.2rem}
+.alcard{width:100%;max-width:24rem;text-align:center}
+.alcard .mono{margin:0 auto 1.4rem}
+.alcard h2{margin-bottom:.4rem}
+.alcard .field{text-align:left}
+.alcard p.sub{color:var(--muted);font-size:.84rem;margin-bottom:1.4rem}
+@media(max-width:820px){
+  .ash{grid-template-columns:1fr}
+  .side{position:fixed;z-index:6;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln);background:rgba(10,8,5,.97);backdrop-filter:blur(8px);gap:0}
+  .sb{display:none}
+  .nv{flex-direction:column;gap:.15rem;padding:.45rem .2rem;font-size:.68rem;text-align:center;position:relative;justify-content:center}
+  .nv em{position:absolute;top:.1rem;left:55%;margin:0}
+  .amain{padding-bottom:6.5rem}
+  .strip{grid-template-columns:1fr 1fr}.strip .cell:nth-child(3){border-left:0}.strip .cell:nth-child(n+3){border-top:1px solid var(--ln)}
+  .strip.s2 .cell:nth-child(-n+4){border-top:0}.strip.s2 .cell:nth-child(n+3){border-top:1px solid var(--ln)}
+  .split{grid-template-columns:1fr}
+  .row{flex-wrap:wrap}.cnt{display:none}
+  #toast{bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.pn{animation:none}}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="mono">LB</div>
+    <h1 class="gold-text">Lekhram Bishnoi Developer Console</h1>
+    <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+    <div class="actions">
+      <button class="btn btn-gold" id="loginBtn" type="button">Login</button>
+      <button class="btn btn-line" id="registerBtn" type="button">Register</button>
+    </div>
+  </header>
+
+  <main class="about" id="about">
+    <h2 class="gold-text">About</h2>
+    <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+
+    <h3>About Lekhram Bishnoi</h3>
+    <p>Lekhram Bishnoi is the founder and developer behind the Lekhram Bishnoi Developer Console, an app store built around one simple belief: great apps and games do not need heavy installs, complex setups or risky downloads. With nothing more than a single HTML file, a creator can build something useful, beautiful or fun, and the world should be able to enjoy it instantly.</p>
+    <p>Driven by a passion for web technology and a deep respect for user safety, Lekhram created this platform to give independent developers, students and hobbyists a professional home for their work. His vision is to make publishing as easy as uploading a file, and using an app as easy as opening a page, without ever putting a user’s device or data at risk.</p>
+    <p>Every part of this console reflects his approach to development: clean design, honest functionality and security as the foundation rather than an afterthought.</p>
+
+    <h3>About the App Store</h3>
+    <p>The Lekhram Bishnoi Developer Console is a dedicated store for apps and games built entirely in HTML. Developers publish their creations as HTML files, and users can open and enjoy them directly in their browser. From small productivity tools and learning apps to arcade games and puzzles, every listing on the platform runs on open web technology: HTML, CSS and JavaScript.</p>
+    <p>This focus keeps the store lightweight, fast and accessible on almost any device, including phones, tablets and computers, with no extra software required.</p>
+
+    <h3>Safety First: No Downloads</h3>
+    <p>The most important feature of this store is what it does not allow. No HTML file, app or game published here can be downloaded to a user’s device. Everything runs only inside the platform, and this rule exists purely for safety.</p>
+    <ul>
+      <li><strong>Protection from harmful files.</strong> Because nothing is saved to your device, there is no risk of a hidden or modified file being stored on your phone or computer.</li>
+      <li><strong>Protection for developers.</strong> Creators’ work stays on the platform, which helps prevent their apps and games from being copied, altered and redistributed without permission.</li>
+      <li><strong>A controlled environment.</strong> Every app and game runs inside the store, where it can be reviewed and managed, so users always know where the content comes from.</li>
+      <li><strong>Nothing to install or clean up.</strong> Open an app, use it, and close it. Your storage stays free and your device stays clean.</li>
+    </ul>
+
+    <h3>For Developers</h3>
+    <p>If you can build it in HTML, you can publish it here. Create an account, upload your HTML file, add a name and description, and your app or game becomes available to users on the platform. The console is designed to give you a simple, professional space to share your work, grow an audience and keep full credit for what you create.</p>
+
+    <h3>For Users</h3>
+    <p>Explore a growing collection of apps and games that open in seconds. There is nothing to download and nothing to install, just tap and play. Your safety and your device’s security are protected at every step.</p>
+
+    <div class="sign">
+      <b>Lekhram Bishnoi</b>
+      Founder &amp; Developer, Lekhram Bishnoi Developer Console
+    </div>
+  </main>
+
+  <div class="overlay" id="regM" role="dialog" aria-modal="true" aria-labelledby="regT">
+    <form class="modal" id="regF" novalidate>
+      <button class="x" type="button" data-close aria-label="Close">×</button>
+      <h2 class="gold-text" id="regT">Create Developer Account</h2>
+      <div class="field"><label for="regName">Developer Name</label><input id="regName" maxlength="40" autocomplete="username"></div>
+      <div class="field"><label for="regOrg">Organization Info</label><input id="regOrg" maxlength="80" autocomplete="organization"></div>
+      <div class="field"><label for="regPass">Password</label><input id="regPass" type="password" autocomplete="new-password"></div>
+      <p class="msg" id="regMsg"></p>
+      <button class="btn btn-gold w100" type="submit">Create Account</button>
+      <p class="alt">Already registered? <button type="button" data-go="logM">Login</button></p>
+    </form>
+  </div>
+  <div class="overlay" id="logM" role="dialog" aria-modal="true" aria-labelledby="logT">
+    <form class="modal" id="logF" novalidate>
+      <button class="x" type="button" data-close aria-label="Close">×</button>
+      <h2 class="gold-text" id="logT">Developer Login</h2>
+      <div class="field"><label for="logName">Developer Name</label><input id="logName" autocomplete="username"></div>
+      <div class="field"><label for="logPass">Password</label><input id="logPass" type="password" autocomplete="current-password"></div>
+      <p class="msg" id="logMsg"></p>
+      <button class="btn btn-gold w100" type="submit">Login</button>
+      <p class="alt">New developer? <button type="button" data-go="regM">Create an account</button></p>
+    </form>
+  </div>
+    <section class="page" id="con" aria-label="Developer Console">
+    <div class="top"><div class="in"><span class="mk">LB</span><span class="t">Developer Console</span><button class="btn btn-line" id="outBtn" type="button">Logout</button><button class="x" type="button" data-closepage aria-label="Close">×</button></div></div>
+    <div class="wrap2" id="conBody"></div>
+  </section>
+    <div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+const API="https://script.google.com/macros/s/AKfycbwNiPR_ATCNFZL39LKZpaJrebsL1ceaTlvH8nXXID1eEAXsaAmIZPUd4clhBPKcsv-R/exec";
+const SITE_KEY="60b09380aab08ed4202117bf6f3f36ff";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=(el,t,ok)=>{el.textContent=t;el.className="msg "+(ok?"ok":"err");};
+const fmt=d=>new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const fmtT=d=>new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const B={pending:"Under review",approved:"Payment pending",payment_review:"Verify payment",active:"Active",suspended:"Suspended"};
+const A={pending:"Pending",review:"Under review",published:"Published",rejected:"Rejected"};
+let inflight=0,tt;
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),4500);};
+async function api(a,data,ms){
+  if(!SITE_KEY||SITE_KEY.indexOf("PASTE")===0)throw new Error("Site key is missing. Paste it into the SITE_KEY line at the top of this file.");
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||45000);
+  inflight++;
+  try{
+    let res;
+    try{res=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({k:SITE_KEY,a:a},data)),signal:ctl.signal});}
+    catch(e){throw new Error(e.name==="AbortError"?"The server took too long. Please try again.":"No connection. Check your internet and try again.");}
+    let j;
+    try{j=await res.json();}catch(e){throw new Error("The server is not responding properly. Please try again in a moment.");}
+    if(!j.ok){const err=new Error(j.e||"Request failed.");err.expired=/session expired/i.test(err.message);throw err;}
+    return j.d;
+  }finally{clearTimeout(to);inflight--;}
+}
+function fit(file,max,qr){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onerror=()=>rej(new Error("Could not read this image."));
+    r.onload=()=>{
+      const i=new Image();
+      i.onerror=()=>rej(new Error("Could not read this image."));
+      i.onload=()=>{
+        const tries=qr?[[600,"image/png"],[450,"image/png"],[320,"image/png"],[600,"image/jpeg",.92],[450,"image/jpeg",.85]]:[[1000,"image/jpeg",.8],[800,"image/jpeg",.7],[640,"image/jpeg",.6],[480,"image/jpeg",.5]];
+        for(const [s,m,q] of tries){
+          const k=Math.min(1,s/Math.max(i.width,i.height)),c=document.createElement("canvas");
+          c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));
+          const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+          const d=c.toDataURL(m,q);
+          if(d.length<=max)return res(d);
+        }
+        rej(new Error("This image is too large. Choose a smaller one."));
+      };
+      i.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+const TK="lb_tok";let memTok="";
+const tok=()=>{try{return localStorage.getItem(TK)||memTok}catch(e){return memTok}};
+const saveTok=t=>{memTok=t||"";try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}};
+const lockScroll=()=>{document.body.style.overflow=document.querySelector(".overlay.open,.page.open")?"hidden":"";};
+function modal(id){document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("open"));if(id){$(id).classList.add("open");$(id).querySelector("input").focus();}lockScroll();}
+const page=(id,on)=>{$(id).classList.toggle("open",on);lockScroll();};
+const syncBtn=()=>{$("loginBtn").textContent=tok()?"My Account":"Login";};
+
+$("registerBtn").onclick=()=>modal("regM");
+$("loginBtn").onclick=()=>tok()?showCon():modal("logM");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>modal());
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>modal(b.dataset.go));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)modal();}));
+document.querySelectorAll("[data-closepage]").forEach(b=>b.onclick=()=>page(b.closest(".page").id,false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal();});
+
+async function submitAuth(e,action,fields,msgEl){
+  e.preventDefault();
+  const btn=e.target.querySelector("button[type=submit]"),old=btn.textContent;
+  btn.disabled=true;btn.textContent="Please wait…";say(msgEl,"",1);
+  try{
+    const d=await api(action,fields());
+    saveTok(d.token);e.target.reset();msgEl.textContent="";modal();syncBtn();showCon();
+  }catch(x){say(msgEl,x.message);}
+  finally{btn.disabled=false;btn.textContent=old;}
+}
+$("regF").onsubmit=e=>{
+  const n=$("regName").value.trim(),o=$("regOrg").value.trim(),p=$("regPass").value,m=$("regMsg");
+  if(n.length<3){e.preventDefault();return say(m,"Developer name must be at least 3 characters.");}
+  if(o.length<2){e.preventDefault();return say(m,"Enter your organization info.");}
+  if(p.length<6){e.preventDefault();return say(m,"Password must be at least 6 characters.");}
+  submitAuth(e,"register",()=>({name:n,org:o,password:p}),m);
+};
+$("logF").onsubmit=e=>{
+  const n=$("logName").value.trim(),p=$("logPass").value,m=$("logMsg");
+  if(!n||!p){e.preventDefault();return say(m,"Enter your developer name and password.");}
+  submitAuth(e,"login",()=>({name:n,password:p}),m);
+};
+$("outBtn").onclick=()=>{saveTok("");S=null;sig="";lastSt="";clearInterval(cd);page("con",false);syncBtn();};
+
+let S=null,sig="",lastSt="",cd=0,tab="app",polling=false,working=0;
+const FLASH={approved:"Your account is approved. Pay the registration fee to continue.",active:"Payment approved. You can now publish apps and games.",suspended:"Your account has been suspended.",pending:"Your account is under review.",payment_review:"Your payment is being verified."};
+const sigOf=()=>S.u.status+"|"+(S.u.payNote||"")+"|"+(S.u.suspendNote||"")+"|"+S.fee+"|"+S.hours+"|"+S.payee+"|"+(S.qr?1:0)+"|"+S.u.apps.map(a=>a.id+a.status+(a.note||"")).join(",");
+function expire(msg){saveTok("");S=null;sig="";lastSt="";clearInterval(cd);page("con",false);syncBtn();toast(msg||"Session expired. Please log in again.");}
+async function refresh(force){
+  const d=await api("me",{t:tok(),qr:!(S&&S.qr)});
+  const qr=d.qr||(S&&S.qr&&d.u.status==="approved"?S.qr:null);
+  S={u:d.u,fee:d.fee,hours:d.hours,payee:d.payee,qr:qr};
+  const s=sigOf();
+  if(force||s!==sig){
+    if(lastSt&&lastSt!==S.u.status&&FLASH[S.u.status])toast(FLASH[S.u.status]);
+    lastSt=S.u.status;sig=s;render();
+  }
+}
+async function showCon(){
+  if(!tok())return;
+  page("con",true);
+  if(!S)$("conBody").innerHTML='<div class="card state"><p>Loading your account…</p></div>';
+  try{await refresh(true);}
+  catch(e){
+    if(e.expired)return expire(e.message);
+    if(!S){$("conBody").innerHTML='<div class="card state"><div class="ic c-bad">!</div><h3>Could not load</h3><p>'+esc(e.message)+'</p><button class="btn btn-gold" id="retry" type="button" style="margin-top:1rem">Try again</button></div>';$("retry").onclick=showCon;}
+  }
+}
+function qrDownload(){
+  const q=S&&S.qr,m=q&&/^data:image\/(png|jpeg|webp);base64,(.+)$/.exec(q);
+  if(!m)return toast("QR code is not available.");
+  const bin=atob(m[2]),arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([arr],{type:"image/"+m[1]}));
+  a.download="payment-qr."+(m[1]==="jpeg"?"jpg":m[1]);
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function render(){
+  const keep=["txn","pName","pAbout","pDev"].map(i=>[i,$(i)&&$(i).value]);
+  const u=S.u,c=S;
+  let h='<div class="card"><div class="kv"><div><span>Developer Name</span><b>'+esc(u.name)+'</b></div><div><span>Organization Info</span><b>'+esc(u.org)+'<i class="lock">LOCKED</i></b></div><div><span>Member Since</span><b>'+fmt(u.created)+'</b></div><div><span>Account Status</span><b><i class="badge b-'+u.status+'">'+B[u.status]+'</i></b></div></div></div>';
+  if(u.status==="pending"){
+    h+='<div class="card state"><div class="ic c-wait">!</div><h3>Account Under Review</h3><p>Your account has been created successfully. You will receive approval within '+esc(c.hours)+' hours.</p><div class="count" id="cd"></div></div>';
+  }else if(u.status==="suspended"){
+    h+='<div class="card state"><div class="ic c-bad">×</div><h3>Account Suspended</h3><p>This account can no longer publish apps or games.</p>'+(u.suspendNote?'<div class="reason"><strong>Reason:</strong> '+esc(u.suspendNote)+'</div>':"")+'</div>';
+  }else if(u.status==="approved"){
+    h+='<div class="card">'+(u.payNote?'<div class="reason" style="margin:0 0 1.3rem;max-width:none"><strong>Payment rejected:</strong> '+esc(u.payNote)+'<br>Please make the payment again and resubmit.</div>':"")+'<div class="fee"><h3>One-Time Registration Fee</h3><b>₹'+esc(c.fee)+'</b></div>'+(c.payee?'<p style="color:var(--muted);font-size:.86rem;margin:-.4rem 0 1rem">Pay to: '+esc(c.payee)+'</p>':"")+'<div class="qr">'+(c.qr?'<img src="'+c.qr+'" alt="Payment QR code">':"<span>QR code not available yet</span>")+'</div>'+(c.qr?'<div style="text-align:center;margin:.2rem 0 1.2rem"><button class="btn btn-line sm" id="qrDl" type="button">Download QR code</button></div>':"")+'<div class="field"><label for="txn">Transaction ID</label><input id="txn" maxlength="40" autocomplete="off"></div><div class="field"><label for="shot">Payment Screenshot</label><input id="shot" type="file" accept="image/*"></div><p class="msg" id="payMsg"></p><button class="btn btn-gold w100" id="paySub" type="button">Submit Payment</button></div>';
+  }else if(u.status==="payment_review"){
+    h+='<div class="card state"><div class="ic c-wait">!</div><h3>Payment Under Review</h3><p>Your payment details have been submitted and are being verified.</p><p style="margin-top:.8rem;color:var(--muted)">Transaction ID: '+esc(u.txn)+'</p></div>';
+  }else{
+    const L=tab==="app"?"App":"Game";
+    h+='<div class="card"><div class="tabs"><button type="button" data-t="app" class="'+(tab==="app"?"on":"")+'">Publish App</button><button type="button" data-t="game" class="'+(tab==="game"?"on":"")+'">Publish Game</button></div><div class="field"><label for="pName">'+L+' Name</label><input id="pName" maxlength="60"></div><div class="field"><label for="pAbout">About '+L+'</label><textarea id="pAbout" maxlength="2000"></textarea></div><div class="field"><label for="pDev">Developer Name</label><input id="pDev" maxlength="40"></div><div class="field"><label for="pFile">HTML File (max 10 MB)</label><input id="pFile" type="file" accept=".html,.htm,text/html"></div><p class="msg" id="pMsg"></p><button class="btn btn-gold w100" id="pSub" type="button">Submit '+L+'</button></div>'+
+    '<div class="card"><h3>My Submissions</h3>'+(u.apps.length?u.apps.map(a=>'<div class="item"><div class="h"><div><b>'+esc(a.name)+'</b><small>'+a.type+', '+esc(a.size)+', submitted '+fmt(a.at)+'</small></div><i class="badge b-'+a.status+'">'+A[a.status]+'</i></div>'+(a.status==="rejected"&&a.note?'<div class="reason" style="max-width:none"><strong>Reason:</strong> '+esc(a.note)+'</div>':"")+'</div>').join(""):'<p class="empty">No submissions yet.</p>')+'</div>';
+  }
+  $("conBody").innerHTML=h;
+  keep.forEach(([i,v])=>{if(v&&$(i))$(i).value=v;});
+  clearInterval(cd);
+  if($("cd")){
+    const end=new Date(u.created).getTime()+c.hours*36e5,tick=()=>{const el=$("cd");if(!el)return clearInterval(cd);const d=Math.max(0,end-Date.now());el.textContent=[d/36e5,d%36e5/6e4,d%6e4/1e3].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");};
+    tick();cd=setInterval(tick,1000);
+  }
+  document.querySelectorAll("#conBody [data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+  if($("qrDl"))$("qrDl").onclick=qrDownload;
+  if($("paySub"))$("paySub").onclick=paySubmit;
+  if($("pSub"))$("pSub").onclick=publish;
+}
+async function paySubmit(){
+  const t=$("txn").value.trim(),f=$("shot").files[0],m=$("payMsg"),b=$("paySub");
+  if(t.length<6)return say(m,"Enter a valid transaction ID.");
+  if(!f||!f.type.startsWith("image/"))return say(m,"Add your payment screenshot.");
+  b.disabled=true;b.textContent="Submitting…";say(m,"",1);working++;
+  try{
+    const shot=await fit(f,380000,false);
+    await api("pay",{t:tok(),txn:t,shot:shot},90000);
+    await refresh(true);
+  }catch(e){
+    if(e.expired)return expire(e.message);
+    if($("paySub")){say($("payMsg"),e.message);$("paySub").disabled=false;$("paySub").textContent="Submit Payment";}
+  }finally{working--;}
+}
+async function publish(){
+  const L=tab==="app"?"App":"Game",n=$("pName").value.trim(),ab=$("pAbout").value.trim(),dv=$("pDev").value.trim(),f=$("pFile").files[0],m=$("pMsg"),b=$("pSub");
+  if(n.length<2)return say(m,"Enter the "+L.toLowerCase()+" name.");
+  if(ab.length<10)return say(m,"Write at least 10 characters about the "+L.toLowerCase()+".");
+  if(dv.length<2)return say(m,"Enter the developer name.");
+  if(!f||!/\.html?$/i.test(f.name))return say(m,"Choose an HTML file.");
+  if(f.size>10*1048576)return say(m,"File is larger than 10 MB.");
+  b.disabled=true;b.textContent="Uploading…";say(m,"Uploading, please keep this page open.",1);working++;
+  try{
+    const html=await f.text();
+    await api("publish",{t:tok(),type:L,name:n,about:ab,dev:dv,file:f.name,html:html},180000);
+    toast(L+" submitted for review.");
+    await refresh(true);
+  }catch(e){
+    if(e.expired)return expire(e.message);
+    if($("pSub")){say($("pMsg"),e.message);$("pSub").disabled=false;$("pSub").textContent="Submit "+L;}
+  }finally{working--;}
+}
+setInterval(async()=>{
+  if(polling||working||document.hidden||!tok()||!$("con").classList.contains("open"))return;
+  polling=true;
+  try{await refresh(false);}catch(e){if(e.expired)expire(e.message);}
+  finally{polling=false;}
+},7000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tok()&&$("con").classList.contains("open")&&!working&&!polling){polling=true;refresh(false).catch(e=>{if(e.expired)expire(e.message);}).finally(()=>{polling=false;});}});
+syncBtn();
+})();
+</script>
+</body>
+</html>
